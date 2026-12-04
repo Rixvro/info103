@@ -139,7 +139,7 @@ def should_display(post):
     return False
 
 print_post_thread("https://bsky.app/profile/info103-jack.bsky.social/post/3n3sarlkgqc2j", False)
-client.client.send_post(
+client.send_post(
                 text="Daily message: STAY POSITIVE!",
                 embed={
                     "$type": "app.bsky.embed.images",
@@ -149,6 +149,5 @@ client.client.send_post(
                             "image": upload.blob
                         }
                     ]
-                },
-                reply_to={'root': {'uri': post.uri, 'cid': post.cid}, 
+                }
                      
