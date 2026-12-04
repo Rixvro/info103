@@ -9,9 +9,6 @@ import re #load a "regular expression" library for helping to parse text
 from atproto import IdResolver # Load the atproto IdResolver library to get offical ATProto user IDs
 from pathlib import Path
 
-
-
-
 nltk.download(["vader_lexicon"])
 sia = SentimentIntensityAnalyzer()
 
