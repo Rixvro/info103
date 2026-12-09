@@ -1,5 +1,8 @@
 name: Run Bluesky Bot
 run-name: ${{ github.actor }} running the bluesky bot 🚀
+env:
+  # Setting an environment variable with the value of a configuration variable
+  env_var: ${{ vars.ENV_CONTEXT_VAR }}
 on:
   schedule:
     - cron: '0 0 * * */1'
