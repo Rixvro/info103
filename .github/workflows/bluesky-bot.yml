@@ -15,6 +15,6 @@ jobs:
       - run: pip install atproto python-dotenv nltk ipython
       - name: run bot
         env:
-          handle: ${{ vars.handle }}
-          password: ${{ vars.password }}
+          handle: ${{ vars.HANDLE }}
+          password: ${{ vars.PASSWORD }}
         run: python blueskybot.py
