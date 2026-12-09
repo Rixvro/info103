@@ -1,8 +1,5 @@
 name: Run Bluesky Bot
 run-name: ${{ github.actor }} running the bluesky bot 🚀
-env:
-  # Setting an environment variable with the value of a configuration variable
-  env_var: ${{ vars.ENV_CONTEXT_VAR }}
 on:
   schedule:
     - cron: '0 0 * * */1'
@@ -11,8 +8,13 @@ on:
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
+    environment: vars
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6
       - run: pip install atproto python-dotenv nltk ipython
-      - run: python blueskybot.py
+      - name: run bot
+        env:
+          handle: ${{ vars.handle }}
+          password: ${{ vars.password }}
+        run: python blueskybot.py
