@@ -14,5 +14,5 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6
-      - run: pip install atproto dotenv
+      - run: pip install atproto dotenv IPython.display nltk
       - run: python blueskybot.py
